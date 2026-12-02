@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import CategoryTile from '../../components/CategoryTile.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { getCollection } from 'astro:content';
+import { img, withBase } from '../../lib/urls';
+const all = (await getCollection('articles', ({data}) => data.status==='published' && data.category==='nails')).sort((a,b)=> +new Date(b.data.pubDate) - +new Date(a.data.pubDate));
+const lead = all.find(p=>p.slug==='almond-french-tips')!;
+const rest = all.filter(p=>p.slug!==lead.slug);
+const faqs = [{q:'What nail shape suits short nails?',a:'Oval and squoval are the most forgiving on short nails. Almond can work too if the tip is kept fine and the length is even.'},{q:'How long should gel nails last?',a:'Most gel sets last two to three weeks. Sheer bases hide regrowth better than opaque colours.'},{q:'Are press-on nails worth trying?',a:'Yes, for a short event or a trial run. Choose the right size for each nail, prep the natural nail well, and follow the removal instructions.'}];
+const jsonLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nails-and-hair-sale.vercel.app/"},{"@type":"ListItem","position":2,"name":"Nails","item":"https://nails-and-hair-sale.vercel.app/nails/"}]};
+---
+<BaseLayout title="Nails — The Beauty Edit" description="Nail inspiration, designs and care guides — almond, French tips, chrome, cat-eye, short neutrals and wedding nails." jsonLd={jsonLd} ogImage="images/nails-almond-french.jpg">
+<div class="container">
+<Breadcrumbs items={[{label:'Nails'}]} />
+<h1>Nails</h1>
+<p style="max-width:68ch;font-size:1.15rem;color:var(--muted)">Nail inspiration that starts with shape, length and finish. Every design here includes what it looks like, who it suits, and what to ask your nail artist — so you leave the salon with what you actually wanted.</p>
+<img src={img('images/hero-nails-french.jpg')} alt="Manicured nails with a French tip design" style="aspect-ratio:16/9;object-fit:cover;width:100%" />
+<p class="meta">Lead story</p>
+<ArticleCard post={lead} featured={true} />
+<div class="filter-bar" role="group" aria-label="Filter nail stories">
+  <button class="chip active" data-filter="all">All</button>
+  <button class="chip" data-filter="almond">Almond</button>
+  <button class="chip" data-filter="french-tips">French Tips</button>
+  <button class="chip" data-filter="chrome">Chrome</button>
+  <button class="chip" data-filter="short">Short</button>
+  <button class="chip" data-filter="nail-care">Nail Care</button>
+  <button class="chip" data-filter="wedding">Wedding</button>
+</div>
+<p id="filter-empty" style="display:none">No stories match that filter yet. Try another topic.</p>
+<div class="grid3">
+{all.map((p,i)=>(<div data-tags={p.data.tags.join(',')} class={i>=6?'extra-item':''} style={i>=6?'display:none':''}><ArticleCard post={p} /></div>))}
+</div>
+<button class="btn ghost" data-load-more style="margin-top:18px">Load more</button>
+<section class="section"><div class="section-head"><h2>Editor&rsquo;s picks</h2></div><div class="grid3">{all.slice(0,3).map(p=>(<ArticleCard post={p} />))}</div></section>
+<section class="section"><div class="section-head"><h2>Browse by topic</h2></div><div class="tile-grid six">
+<CategoryTile title="French Tips" href={withBase('/topics/french-tips/')} image="images/nails-almond-french.jpg" alt="French tip nails" />
+<CategoryTile title="Chrome" href={withBase('/topics/chrome/')} image="images/nails-chrome.jpg" alt="Chrome nails" />
+<CategoryTile title="Short & Neutral" href={withBase('/topics/short/')} image="images/nails-short-neutral.jpg" alt="Short neutral nails" />
+<CategoryTile title="Cat Eye" href={withBase('/topics/cat-eye/')} image="images/nails-cat-eye.jpg" alt="Cat-eye nails" />
+<CategoryTile title="Wedding" href={withBase('/topics/wedding/')} image="images/nails-wedding.jpg" alt="Wedding nails" />
+<CategoryTile title="Nail Care" href={withBase('/topics/nail-care/')} image="images/nails-care.jpg" alt="Nail care" />
+</div></section>
+<section class="section"><div class="section-head"><h2>Seasonal feature — autumn &amp; winter</h2></div><p style="max-width:68ch">Deep burgundy, green cat-eye and warm brown are the seasonal shades we keep returning to. They suit short nails, hide chips well, and pair with knitwear without trying too hard. See <a href={withBase('/articles/cat-eye-nails/')}>Cat-Eye Nails</a> for the magnetic finish in burgundy and green.</p></section>
+<section class="section"><div class="section-head"><h2>Tutorials &amp; care guides</h2></div><div class="grid3"><ArticleCard post={all.find(p=>p.slug==='nail-care-basics')!} /></div><p><a href={withBase('/tutorials/')}>All tutorials &rarr;</a></p></section>
+<FAQSection faqs={faqs} />
+</div>
+<NewsletterSignup />
+</BaseLayout>
