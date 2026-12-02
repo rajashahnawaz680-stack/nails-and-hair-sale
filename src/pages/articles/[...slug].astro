@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleHeader from '../../components/ArticleHeader.astro';
+import ArticleActions from '../../components/ArticleActions.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import ArticleGallery from '../../components/ArticleGallery.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import AuthorBio from '../../components/AuthorBio.astro';
+import RelatedStories from '../../components/RelatedStories.astro';
+import { getCollection } from 'astro:content';
+import { img } from '../../lib/urls';
+export async function getStaticPaths(){
+  const all = await getCollection('articles', ({data}) => data.status==='published');
+  return all.map(p=>({ params:{slug:p.slug}, props:{post:p} }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await post.render();
+const all = (await getCollection('articles', ({data}) => data.status==='published' && data.slug!==post.slug));
+const related = all.filter(p=>p.data.category===post.data.category || p.data.tags.some((t:string)=>post.data.tags.includes(t))).slice(0,3);
+const gallery = post.data.category==='nails'
+  ? [{image:'images/nails-almond-french.jpg',alt:'Almond French tip nails',caption:'Almond French tips — sheer base, soft white tip.'},{image:'images/nails-chrome.jpg',alt:'Chrome nails',caption:'Chrome — a mirror finish over a smooth gel base.'},{image:'images/nails-short-neutral.jpg',alt:'Short neutral nails',caption:'Short neutrals — the lowest-maintenance polished look.'}]
+  : [{image:'images/hair-bob.jpg',alt:'Modern bob haircut',caption:'The modern bob — blunt, textured or French.'},{image:'images/hair-layered.jpg',alt:'Layered haircut',caption:'Layered cuts — movement by length and texture.'},{image:'images/hair-balayage.jpg',alt:'Balayage hair colour',caption:'Balayage — hand-painted colour with soft grow-out.'}];
+const jsonLd = {"@context":"https://schema.org","@type":"BlogPosting","headline":post.data.title,"description":post.data.description,"author":{"@type":"Person","name":post.data.author},"datePublished":post.data.pubDate,"dateModified":post.data.updatedDate||post.data.pubDate};
+---
+<BaseLayout title={`${post.data.title} — The Beauty Edit`} description={post.data.description} type="article" ogImage={post.data.cover} jsonLd={jsonLd}>
+<div class="article-wrap">
+<ArticleHeader post={post} />
+<figure class="article-hero"><img src={img(post.data.cover)} alt={post.data.coverAlt} fetchpriority="high" /><figcaption>{post.data.coverAlt}. Photo: Unsplash — see IMAGE-CREDITS.md for the full credit list.</figcaption></figure>
+<ArticleActions slug={post.slug} title={post.data.title} cover={post.data.cover} />
+<TableOfContents headings={headings} />
+<div class="prose"><Content /></div>
+<ArticleGallery items={gallery} />
+<FAQSection faqs={post.data.faqs} />
+<AuthorBio authorId={post.data.author} />
+</div>
+<RelatedStories posts={related} />
+</BaseLayout>
