@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { img } from '../../lib/urls';
+---
+<BaseLayout title="About — The Beauty Edit" description="About The Beauty Edit — a premium editorial publication for nail and hair inspiration.">
+<div class="container"><Breadcrumbs items={[{label:'About'}]} /><h1>About The Beauty Edit</h1>
+<p style="font-family:var(--serif);font-size:1.4rem;line-height:1.4;max-width:62ch">Beauty ideas worth keeping.</p>
+<p style="max-width:68ch">The Beauty Edit is a premium editorial publication focused equally on nail inspiration and hair inspiration, supported by practical tutorials and beauty guides. We cover what looks beautiful, what lasts, and what to ask for — in plain language, without hype.</p>
+<img src={img('images/beauty-flatlay.jpg')} alt="Beauty flat lay with cosmetics" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;width:100%;margin:20px 0" />
+<h2>What we do</h2><p style="max-width:68ch">We publish nail designs with colour, finish and suitability notes, and hair guides with length, texture, styling and maintenance context. We do not invent quotes, qualifications, medical claims, product testing or expert reviews. When we do not know something, we say so.</p>
+<h2>Who we are</h2><p style="max-width:68ch">Our editors are Maya Bennett, Sofia Reyes and Ella Hart. Their roles are listed on each story. We are independent — see our <a href="/affiliate-disclosure/">Affiliate Disclosure</a> and <a href="/editorial-policy/">Editorial Policy</a> for how we work.</p>
+<h2>Contact</h2><p style="max-width:68ch">See our <a href="/contact/">Contact page</a> for corrections, press and general enquiries.</p>
+</div><NewsletterSignup />
+</BaseLayout>
