@@ -1,0 +1,68 @@
+---
+import SEOHead from '../components/SEOHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+import { withBase } from '../lib/urls';
+interface Props { title: string; description: string; canonical?: string; ogImage?: string; type?: string; jsonLd?: unknown; }
+const { title, description, canonical, ogImage, type, jsonLd } = Astro.props;
+---
+<!doctype html><html lang="en" data-base={import.meta.env.BASE_URL || '/'}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<SEOHead title={title} description={description} canonical={canonical} ogImage={ogImage} type={type} jsonLd={jsonLd} />
+<script async defer src="//assets.pinterest.com/js/pinit.js"></script>
+</head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<SiteHeader />
+<main id="main"><slot /></main>
+<SiteFooter />
+<script>
+(function(){
+  const $=(s,c=document)=>c.querySelector(s); const $$=(s,c=document)=>Array.from(c.querySelectorAll(s));
+  const base=document.querySelector('link[rel="canonical"]')?.href||'';
+  // Search overlay
+  const ov=$('#search-overlay'), inp=$('#search-input'), res=$('#search-results');
+  function openSearch(){ if(ov){ov.classList.add('open'); ov.setAttribute('aria-hidden','false'); inp&&inp.focus();} }
+  function closeSearch(){ if(ov){ov.classList.remove('open'); ov.setAttribute('aria-hidden','true');} }
+  $('#search-open')?.addEventListener('click',openSearch); $('#search-close')?.addEventListener('click',closeSearch);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){closeSearch(); closeDrawer();} if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault(); openSearch();} });
+  let index=null;
+  async function loadIndex(){ if(index) return index; try{ const r=await fetch((window.__BASE__||'/')+'search-index.json'); index=await r.json(); }catch(e){ index=[]; } return index; }
+  window.__BASE__ = document.documentElement.getAttribute('data-base') || '/';
+  async function doSearch(q){
+    const data=await loadIndex(); q=q.trim().toLowerCase(); if(!q){ if(res) res.innerHTML='<p class="meta">Search titles, descriptions, categories and tags.</p>'; return; }
+    const hits=data.filter(d=>(d.title+' '+d.description+' '+d.category+' '+d.tags.join(' ')).toLowerCase().includes(q)).slice(0,8);
+    if(res) res.innerHTML = hits.length ? hits.map(h=>`<p><a href="${h.url}"><strong>${h.title}</strong></a><br><span class="meta">${h.category} &middot; ${h.tags.join(', ')}</span></p>`).join('') : '<p>No stories matched. Try almond, bob, balayage or wedding.</p>';
+  }
+  inp?.addEventListener('input',e=>doSearch(e.target.value));
+  // Drawer
+  const drawer=$('#mobile-drawer');
+  function closeDrawer(){ drawer?.classList.remove('open'); drawer?.setAttribute('aria-hidden','true'); }
+  $('#drawer-open')?.addEventListener('click',()=>{ drawer?.classList.add('open'); drawer?.setAttribute('aria-hidden','false'); });
+  $('#drawer-close')?.addEventListener('click',closeDrawer); drawer?.addEventListener('click',e=>{ if(e.target===drawer) closeDrawer(); });
+  // Saved stories
+  function getSaved(){ try{ return JSON.parse(localStorage.getItem('tbe-saved')||'[]'); }catch(e){ return []; } }
+  function setSaved(v){ localStorage.setItem('tbe-saved',JSON.stringify(v)); updateSavedUI(); }
+  function updateSavedUI(){ const n=getSaved().length; const el=$('#saved-count'); if(el) el.textContent=n?String(n):''; $$('.save-btn').forEach(b=>{ const s=b.getAttribute('data-slug'); b.textContent=getSaved().includes(s)?'♥ Saved':'♡ Save Story'; }); }
+  $$('.save-btn').forEach(b=>b.addEventListener('click',()=>{ const s=b.getAttribute('data-slug'); let v=getSaved(); v=v.includes(s)?v.filter(x=>x!==s):[...v,s]; setSaved(v); }));
+  updateSavedUI();
+  // Copy / share
+  $$('.copy-link-btn').forEach(b=>b.addEventListener('click',async()=>{ const u=window.location.origin+b.getAttribute('data-url'); try{ await navigator.clipboard.writeText(u); b.textContent='Link copied ✓'; }catch(e){ b.textContent=u; } setTimeout(()=>b.textContent='Copy Link',2000); }));
+  $$('.share-btn').forEach(b=>b.addEventListener('click',async()=>{ const t=b.getAttribute('data-title'), u=window.location.origin+b.getAttribute('data-url'); if(navigator.share){ try{ await navigator.share({title:t,url:u}); }catch(e){} } else { try{ await navigator.clipboard.writeText(u); b.textContent='Link copied ✓'; setTimeout(()=>b.textContent='Share',2000); }catch(e){} } }));
+  // Newsletter — no provider yet, never claim success
+  const nf=$('#newsletter-form'); nf?.addEventListener('submit',e=>{ e.preventDefault(); const n=$('#newsletter-note'); if(n) n.textContent='Thanks for your interest — signups are not collected yet because no newsletter provider is connected. Connect a provider in src/data/site.ts, then this form will work.'; });
+  // Filters (category pages): buttons with data-filter
+  $$('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+    $$('[data-filter]').forEach(x=>x.classList.remove('active')); btn.classList.add('active');
+    const f=btn.getAttribute('data-filter');
+    $$('[data-tags]').forEach(card=>{ const tags=(card.getAttribute('data-tags')||'').split(','); card.style.display=(f==='all'||tags.includes(f))?'':'none'; });
+    const visible=$$('[data-tags]').filter(c=>c.style.display!=='none').length;
+    const empty=$('#filter-empty'); if(empty) empty.style.display=visible?'none':'block';
+  }));
+  // Load more
+  $$('[data-load-more]').forEach(btn=>btn.addEventListener('click',()=>{ $$('.extra-item').forEach(el=>el.style.display=''); btn.style.display='none'; }));
+})();
+</script>
+</body></html>
