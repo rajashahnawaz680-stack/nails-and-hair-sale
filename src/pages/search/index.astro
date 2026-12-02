@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { withBase } from '../../lib/urls';
+---
+<BaseLayout title="Search — The Beauty Edit" description="Search The Beauty Edit — nail designs, hairstyles, tutorials and guides.">
+<div class="container"><Breadcrumbs items={[{label:'Search'}]} /><h1>Search</h1>
+<p>Search article titles, descriptions, categories and tags.</p>
+<form id="page-search-form" action={withBase('/search/')} method="get"><label for="page-search-input">Search</label><br><input id="page-search-input" name="q" type="search" placeholder="Try almond, bob, balayage…" style="width:100%;max-width:520px;padding:12px;border:1px solid var(--mocha)" /> <button class="btn" type="submit">Search</button></form>
+<div id="page-search-results" style="margin-top:20px"></div>
+<script>
+(function(){
+  const q=new URLSearchParams(location.search).get('q')||'';
+  const inp=document.getElementById('page-search-input'); if(inp) inp.value=q;
+  const box=document.getElementById('page-search-results'); if(!box) return;
+  if(!q){ box.innerHTML='<p class="meta">Type a search above, or try <a href="/topics/almond/">almond</a>, <a href="/topics/bob/">bob</a> or <a href="/topics/balayage/">balayage</a>.</p>'; return; }
+  fetch((document.documentElement.getAttribute('data-base')||'/')+'search-index.json').then(r=>r.json()).then(data=>{
+    const needle=q.toLowerCase();
+    const hits=data.filter(d=>(d.title+' '+d.description+' '+d.category+' '+d.tags.join(' ')).toLowerCase().includes(needle));
+    box.innerHTML = hits.length ? '<h2>'+hits.length+' result'+(hits.length>1?'s':'')+' for “'+q+'”</h2>'+hits.map(h=>`<p><a href="${h.url}"><strong>${h.title}</strong></a><br><span class="meta">${h.category} &middot; ${h.tags.join(', ')}</span><br>${h.description}</p>`).join('') : '<p>No stories matched “'+q+'”. Try almond, bob, balayage or wedding.</p>';
+  });
+})();
+</script>
+</div>
+</BaseLayout>
