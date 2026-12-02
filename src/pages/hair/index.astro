@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import CategoryTile from '../../components/CategoryTile.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { getCollection } from 'astro:content';
+import { img, withBase } from '../../lib/urls';
+const all = (await getCollection('articles', ({data}) => data.status==='published' && data.category==='hair')).sort((a,b)=> +new Date(b.data.pubDate) - +new Date(a.data.pubDate));
+const lead = all.find(p=>p.slug==='modern-bob-haircut')!;
+const faqs = [{q:'How do I choose a haircut for my face shape?',a:'Length and texture matter more than face shape alone. Bring photos of hair like yours, and ask your stylist what will work with how you style it day to day.'},{q:'How often should I trim my hair?',a:'Blunt cuts every six to eight weeks, textured cuts every eight to ten weeks, and long layers every ten to twelve weeks is a useful starting point.'},{q:'Does balayage damage hair?',a:'Any lightening can dry hair out. A good stylist will assess your hair first and tell you how many sessions it will take to reach your shade safely.'}];
+const jsonLd = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nails-and-hair-sale.vercel.app/"},{"@type":"ListItem","position":2,"name":"Hair","item":"https://nails-and-hair-sale.vercel.app/hair/"}]};
+---
+<BaseLayout title="Hair — The Beauty Edit" description="Hairstyles, haircuts and hair care — bob, layered, butterfly cut, curly, balayage, braids and wedding hairstyles." jsonLd={jsonLd} ogImage="images/hair-bob.jpg">
+<div class="container">
+<Breadcrumbs items={[{label:'Hair'}]} />
+<h1>Hair</h1>
+<p style="max-width:68ch;font-size:1.15rem;color:var(--muted)">Hairstyles and haircuts, explained by length and texture. Every guide includes styling, maintenance and what to discuss with your stylist — so the cut you love in photos works in real life too.</p>
+<img src={img('images/hero-hair-salon.jpg')} alt="Hair being styled in a salon" style="aspect-ratio:16/9;object-fit:cover;width:100%" />
+<p class="meta">Lead story</p>
+<ArticleCard post={lead} featured={true} />
+<div class="filter-bar" role="group" aria-label="Filter hair stories">
+  <button class="chip active" data-filter="all">All</button>
+  <button class="chip" data-filter="bob">Bob</button>
+  <button class="chip" data-filter="layered">Layered</button>
+  <button class="chip" data-filter="curly">Curly</button>
+  <button class="chip" data-filter="balayage">Balayage</button>
+  <button class="chip" data-filter="braids">Braids</button>
+  <button class="chip" data-filter="hair-care">Hair Care</button>
+</div>
+<p id="filter-empty" style="display:none">No stories match that filter yet. Try another topic.</p>
+<div class="grid3">
+{all.map((p,i)=>(<div data-tags={p.data.tags.join(',')} class={i>=6?'extra-item':''} style={i>=6?'display:none':''}><ArticleCard post={p} /></div>))}
+</div>
+<button class="btn ghost" data-load-more style="margin-top:18px">Load more</button>
+<section class="section"><div class="section-head"><h2>Editor&rsquo;s picks</h2></div><div class="grid3">{all.slice(0,3).map(p=>(<ArticleCard post={p} />))}</div></section>
+<section class="section"><div class="section-head"><h2>Browse by topic</h2></div><div class="tile-grid six">
+<CategoryTile title="Bob" href={withBase('/topics/bob/')} image="images/hair-bob.jpg" alt="Bob haircut" />
+<CategoryTile title="Layered" href={withBase('/topics/layered/')} image="images/hair-layered.jpg" alt="Layered haircut" />
+<CategoryTile title="Curly" href={withBase('/topics/curly/')} image="images/hair-curly.jpg" alt="Curly hair" />
+<CategoryTile title="Balayage" href={withBase('/topics/balayage/')} image="images/hair-balayage.jpg" alt="Balayage hair colour" />
+<CategoryTile title="Braids" href={withBase('/topics/braids/')} image="images/hair-braids.jpg" alt="Braided hairstyle" />
+<CategoryTile title="Wedding Hair" href={withBase('/topics/wedding-hairstyles/')} image="images/hair-wedding-updo.jpg" alt="Wedding updo" />
+</div></section>
+<section class="section"><div class="section-head"><h2>Trend feature — soft volume</h2></div><p style="max-width:68ch">The butterfly cut and soft, bouncy layers are the volume story this season. They work best on wavy and medium-thick hair, and they need a round brush — not a straightener — to look their best. See <a href={withBase('/articles/butterfly-cut-guide/')}>The Butterfly Cut</a>.</p></section>
+<section class="section"><div class="section-head"><h2>Tutorials &amp; care guides</h2></div><div class="grid3"><ArticleCard post={all.find(p=>p.slug==='hair-care-routine')!} /><ArticleCard post={all.find(p=>p.slug==='braids-guide')!} /></div></section>
+<FAQSection faqs={faqs} />
+</div>
+<NewsletterSignup />
+</BaseLayout>
