@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nails-and-hair-sale.vercel.app/sitemap.xml
