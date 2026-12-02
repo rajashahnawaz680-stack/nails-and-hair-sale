@@ -6,7 +6,6 @@ import { withBase } from '../lib/urls';
   <div class="footer-grid">
     <div><p style="font-family:var(--serif);font-size:1.6rem;color:#fff;margin:0 0 8px">The Beauty Edit</p><p>Beauty ideas worth keeping. A premium editorial publication for nail inspiration and hair inspiration, with practical tutorials and guides.</p>
     {SITE.social.pinterest && <p><a href={SITE.social.pinterest}>Pinterest</a></p>}{SITE.social.instagram && <p><a href={SITE.social.instagram}>Instagram</a></p>}
-    {!SITE.social.pinterest && !SITE.social.instagram && <p class="meta" style="color:#cbbcb0">Social profiles are configurable in src/data/site.ts — no profiles are invented here.</p>}
     </div>
     <div><h4>Nails</h4><ul><li><a href={withBase('/nails/')}>All nails</a></li><li><a href={withBase('/topics/almond/')}>Almond nails</a></li><li><a href={withBase('/topics/french-tips/')}>French tips</a></li><li><a href={withBase('/topics/chrome/')}>Chrome</a></li><li><a href={withBase('/topics/nail-care/')}>Nail care</a></li></ul></div>
     <div><h4>Hair</h4><ul><li><a href={withBase('/hair/')}>All hair</a></li><li><a href={withBase('/topics/bob/')}>Bob</a></li><li><a href={withBase('/topics/layered/')}>Layered</a></li><li><a href={withBase('/topics/curly/')}>Curly</a></li><li><a href={withBase('/topics/balayage/')}>Balayage</a></li></ul></div>
