@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { getCollection } from 'astro:content';
+const all = (await getCollection('articles', ({data}) => data.status==='published')).sort((a,b)=> +new Date(b.data.pubDate) - +new Date(a.data.pubDate));
+const t = all.filter(p=>['nail-care-basics','hair-care-routine','braids-guide','cat-eye-nails','chrome-nails-guide'].includes(p.slug));
+const diff: Record<string,string> = {'nail-care-basics':'Beginner','hair-care-routine':'Beginner','braids-guide':'Beginner to Intermediate','cat-eye-nails':'Intermediate','chrome-nails-guide':'Intermediate'};
+---
+<BaseLayout title="Tutorials — The Beauty Edit" description="Practical beauty tutorials for nails and hair — care routines, braids, chrome and cat-eye, step by step.">
+<div class="container"><Breadcrumbs items={[{label:'Tutorials'}]} /><h1>Tutorials</h1>
+<p style="max-width:68ch;color:var(--muted)">Practical how-tos you can follow at home or take to the salon. Each tutorial lists its reading time and difficulty.</p>
+<div class="grid3">{t.map(p=>(<div><ArticleCard post={p} /><p class="meta">Difficulty: {diff[p.slug] || 'Beginner'} &middot; {p.data.readingTime} min read</p></div>))}</div>
+</div><NewsletterSignup />
+</BaseLayout>
