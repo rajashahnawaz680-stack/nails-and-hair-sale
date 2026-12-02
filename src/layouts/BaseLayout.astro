@@ -51,8 +51,8 @@ const { title, description, canonical, ogImage, type, jsonLd } = Astro.props;
   // Copy / share
   $$('.copy-link-btn').forEach(b=>b.addEventListener('click',async()=>{ const u=window.location.origin+b.getAttribute('data-url'); try{ await navigator.clipboard.writeText(u); b.textContent='Link copied ✓'; }catch(e){ b.textContent=u; } setTimeout(()=>b.textContent='Copy Link',2000); }));
   $$('.share-btn').forEach(b=>b.addEventListener('click',async()=>{ const t=b.getAttribute('data-title'), u=window.location.origin+b.getAttribute('data-url'); if(navigator.share){ try{ await navigator.share({title:t,url:u}); }catch(e){} } else { try{ await navigator.clipboard.writeText(u); b.textContent='Link copied ✓'; setTimeout(()=>b.textContent='Share',2000); }catch(e){} } }));
-  // Newsletter — no provider yet, never claim success
-  const nf=$('#newsletter-form'); nf?.addEventListener('submit',e=>{ e.preventDefault(); const n=$('#newsletter-note'); if(n) n.textContent='Thanks for your interest — signups are not collected yet because no newsletter provider is connected. Connect a provider in src/data/site.ts, then this form will work.'; });
+  // Newsletter — launching soon, never claim success
+  const nf=$('#newsletter-form'); nf?.addEventListener('submit',e=>{ e.preventDefault(); const n=$('#newsletter-note'); if(n) n.textContent='Thanks for your interest — our newsletter is launching soon, and signups will open with the first issue.'; });
   // Filters (category pages): buttons with data-filter
   $$('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{
     $$('[data-filter]').forEach(x=>x.classList.remove('active')); btn.classList.add('active');
