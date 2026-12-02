@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<BaseLayout title="Saved Stories — The Beauty Edit" description="Your saved stories from The Beauty Edit, stored in your browser.">
+<div class="container"><Breadcrumbs items={[{label:'Saved Stories'}]} /><h1>Saved Stories</h1>
+<p>Stories you save are stored in this browser only, using local storage. They are not an account and do not sync between devices.</p>
+<div id="saved-list"></div>
+<script>
+(function(){
+  const box=document.getElementById('saved-list'); if(!box) return;
+  let saved=[]; try{ saved=JSON.parse(localStorage.getItem('tbe-saved')||'[]'); }catch(e){}
+  if(!saved.length){ box.innerHTML='<p>You have not saved any stories yet. Use the “Save Story” button on any article.</p>'; return; }
+  fetch((document.documentElement.getAttribute('data-base')||'/')+'search-index.json').then(r=>r.json()).then(data=>{
+    const items=data.filter(d=>saved.includes(d.slug));
+    box.innerHTML = items.length ? items.map(h=>`<p><a href="${h.url}"><strong>${h.title}</strong></a><br><span class="meta">${h.category} &middot; ${h.tags.join(', ')}</span></p>`).join('') : '<p>Your saved stories could not be found. They may have been saved in another browser.</p>';
+  });
+})();
+</script>
+</div>
+</BaseLayout>
