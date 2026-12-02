@@ -1,0 +1,15 @@
+---
+import { img, withBase } from '../lib/urls';
+interface Props { title: string; lede: string }
+const { title, lede } = Astro.props;
+---
+<section class="hero"><div>
+  <p class="eyebrow">The Beauty Edit &middot; Nails &amp; Hair</p>
+  <h1>{title}</h1>
+  <p class="lede">{lede}</p>
+  <div class="hero-actions"><a class="btn" href={withBase('/nails/')}>Explore Nails</a><a class="btn ghost" href={withBase('/hair/')}>Explore Hair</a></div>
+  <p class="meta" style="margin-top:16px">Editorial inspiration, practical tutorials and honest guides — no fake claims, no invented reviews.</p>
+</div><div class="hero-media">
+  <img src={img('images/hero-nails-french.jpg')} alt="Manicured nails with a French tip design" fetchpriority="high" />
+  <img src={img('images/hero-hair-salon.jpg')} alt="Hair being styled in a salon" fetchpriority="high" />
+</div></section>

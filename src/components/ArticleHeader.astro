@@ -1,0 +1,11 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import { withBase } from '../lib/urls';
+const { post } = Astro.props; const d = post.data;
+const fmt = (x:any)=> new Date(x).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+---
+<Breadcrumbs items={[{label: d.category==='nails'?'Nails':'Hair', href: withBase(d.category==='nails'?'/nails/':'/hair/')},{label: d.title}]} />
+<p><span class="eyebrow">{d.category}</span> &nbsp;{d.tags.map((t:string)=>(<a class="chip" style="margin-right:6px" href={withBase(`/topics/${t}/`)}>{t}</a>))}</p>
+<h1>{d.title}</h1>
+{d.deck && <p style="font-family:var(--serif);font-size:1.35rem;line-height:1.4;color:var(--muted)">{d.deck}</p>}
+<p class="meta">By {d.author} &middot; Published {fmt(d.pubDate)}{d.updatedDate ? ` &middot; Updated ${fmt(d.updatedDate)}` : ''} &middot; {d.readingTime} min read</p>

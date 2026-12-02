@@ -1,0 +1,11 @@
+---
+import { withBase } from '../lib/urls';
+---
+<div class="drawer" id="mobile-drawer" aria-hidden="true"><div class="drawer-panel">
+  <button class="btn ghost" id="drawer-close" aria-label="Close menu">Close &times;</button>
+  <a href={withBase('/')}>Home</a>
+  <details><summary>Nails</summary><a href={withBase('/nails/')}>All nails</a><a href={withBase('/topics/almond/')}>Almond</a><a href={withBase('/topics/french-tips/')}>French Tips</a><a href={withBase('/topics/chrome/')}>Chrome</a><a href={withBase('/topics/short/')}>Short nails</a><a href={withBase('/topics/nail-care/')}>Nail care</a></details>
+  <details><summary>Hair</summary><a href={withBase('/hair/')}>All hair</a><a href={withBase('/topics/bob/')}>Bob</a><a href={withBase('/topics/layered/')}>Layered</a><a href={withBase('/topics/curly/')}>Curly</a><a href={withBase('/topics/balayage/')}>Balayage</a><a href={withBase('/topics/braids/')}>Braids</a></details>
+  <a href={withBase('/trends/')}>Trends</a><a href={withBase('/tutorials/')}>Tutorials</a><a href={withBase('/journal/')}>Journal</a><a href={withBase('/about/')}>About</a>
+  <a href={withBase('/search/')}>Search</a><a href={withBase('/saved/')}>Saved stories</a>
+</div></div>

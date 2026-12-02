@@ -1,0 +1,5 @@
+---
+import { withBase } from '../lib/urls';
+const { topics } = Astro.props as { topics: {label:string; href:string}[] };
+---
+<div class="chips" role="navigation" aria-label="Discover topics">{topics.map(t => <a class="chip" href={t.href}>{t.label}</a>)}</div>

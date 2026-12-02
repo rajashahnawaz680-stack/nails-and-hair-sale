@@ -1,0 +1,26 @@
+---
+import AnnouncementBar from './AnnouncementBar.astro';
+import DesktopNavigation from './DesktopNavigation.astro';
+import MobileNavigation from './MobileNavigation.astro';
+import SearchDialog from './SearchDialog.astro';
+import SavedStories from './SavedStories.astro';
+import { SITE } from '../data/site';
+import { withBase } from '../lib/urls';
+---
+<AnnouncementBar />
+<header class="site-header">
+  <div class="header-top">
+    <button class="icon-btn mobile-toggle" id="drawer-open" aria-label="Open menu" aria-controls="mobile-drawer">&#9776;</button>
+    <a href={withBase('/')} aria-label="The Beauty Edit — home"><span class="monogram" aria-hidden="true">BE</span><span class="wordmark">The Beauty Edit<small>Beauty ideas worth keeping</small></span></a>
+    <div class="header-actions">
+      {SITE.social.pinterest && <a class="icon-btn" href={SITE.social.pinterest} aria-label="Pinterest" target="_blank" rel="noopener">P</a>}
+      {SITE.social.instagram && <a class="icon-btn" href={SITE.social.instagram} aria-label="Instagram" target="_blank" rel="noopener">Ig</a>}
+      <button class="icon-btn" id="search-open" aria-label="Search">&#128269;</button>
+      <SavedStories />
+      <a class="btn header-cta" href="#newsletter">Newsletter</a>
+    </div>
+  </div>
+  <DesktopNavigation />
+</header>
+<MobileNavigation />
+<SearchDialog />

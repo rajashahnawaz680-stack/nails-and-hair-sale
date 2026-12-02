@@ -1,0 +1,9 @@
+---
+import { withBase } from '../lib/urls';
+---
+<div class="search-overlay" id="search-overlay" role="dialog" aria-label="Search" aria-hidden="true">
+  <div style="max-width:720px;margin:0 auto;display:flex;justify-content:flex-end"><button class="btn ghost" id="search-close">Close &times;</button></div>
+  <label for="search-input" style="display:block;max-width:720px;margin:10px auto 0;font-weight:700">Search The Beauty Edit</label>
+  <input id="search-input" type="search" placeholder="Try almond, bob, balayage, wedding…" autocomplete="off" />
+  <div class="search-results" id="search-results"><p class="meta">Search titles, descriptions, categories and tags.</p><p><a href={withBase('/search/')}>Open the full search page &rarr;</a></p></div>
+</div>

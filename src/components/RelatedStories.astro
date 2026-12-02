@@ -1,0 +1,5 @@
+---
+import ArticleCard from './ArticleCard.astro';
+const { posts, title='Related stories' } = Astro.props;
+---
+{posts && posts.length>0 && (<section class="section"><div class="section-head"><h2>{title}</h2></div><div class="grid3">{posts.map((p:any)=>(<ArticleCard post={p} />))}</div></section>)}

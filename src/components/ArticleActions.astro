@@ -1,0 +1,10 @@
+---
+import { withBase } from '../lib/urls';
+const { slug, title, cover } = Astro.props;
+---
+<div class="action-bar">
+  <button class="btn light save-btn" data-slug={slug} type="button">♡ Save Story</button>
+  <a class="btn light" href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent('https://nails-and-hair-sale.vercel.app/articles/'+slug+'/')}&media=${encodeURIComponent('https://nails-and-hair-sale.vercel.app/images/'+cover)}&description=${encodeURIComponent(title)}`} data-pin-do="buttonPin" data-pin-save="true" target="_blank" rel="noopener">Save to Pinterest</a>
+  <button class="btn light copy-link-btn" data-url={withBase(`/articles/${slug}/`)} type="button">Copy Link</button>
+  <button class="btn light share-btn" data-title={title} data-url={withBase(`/articles/${slug}/`)} type="button">Share</button>
+</div>

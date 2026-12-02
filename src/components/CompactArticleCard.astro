@@ -1,0 +1,8 @@
+---
+import { img, withBase } from '../lib/urls';
+const { post } = Astro.props; const d = post.data; const href = withBase(`/articles/${post.slug}/`);
+---
+<article class="compact">
+  <a href={href}><img src={img(d.cover)} alt={d.coverAlt} loading="lazy" /></a>
+  <div><span class="eyebrow">{d.category}</span><h3><a href={href}>{d.title}</a></h3><p class="meta">{d.readingTime} min read</p></div>
+</article>

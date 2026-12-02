@@ -1,0 +1,31 @@
+---
+import { img, withBase } from '../lib/urls';
+interface Props { kind: 'nails' | 'hair' }
+const { kind } = Astro.props;
+const nailsGroups = [
+  { h: 'Nail shapes', links: [['Almond','almond'],['Square','square'],['Oval','oval'],['Coffin / Ballerina','coffin'],['Stiletto','stiletto']] },
+  { h: 'Nail length', links: [['Short','short'],['Medium','medium'],['Long','long']] },
+  { h: 'Nail styles', links: [['French Tips','french-tips'],['Minimalist','minimalist'],['Chrome','chrome'],['Glitter','glitter'],['Floral','floral'],['Cat Eye','cat-eye'],['3D','3d']] },
+  { h: 'Nail colours', links: [['Nude','nude'],['Pink','pink'],['Red','red'],['Burgundy','burgundy'],['White','white'],['Brown','brown']] },
+  { h: 'Nail types & care', links: [['Natural Nails','natural-nails'],['Gel Nails','gel-nails'],['Acrylic Nails','acrylic-nails'],['Press-ons','press-ons'],['Nail Care','nail-care']] },
+  { h: 'Seasonal', links: [['Spring','spring'],['Summer','summer'],['Autumn / Fall','autumn'],['Winter','winter'],['Christmas','christmas'],['Wedding','wedding']] },
+];
+const hairGroups = [
+  { h: 'Haircuts', links: [['Bob','bob'],['Lob','lob'],['Pixie','pixie'],['Shag','shag'],['Wolf Cut','wolf-cut'],['Butterfly Cut','butterfly-cut'],['Layered','layered']] },
+  { h: 'Length', links: [['Short','short'],['Medium','medium'],['Long','long']] },
+  { h: 'Texture', links: [['Straight','straight'],['Wavy','wavy'],['Curly','curly'],['Coily','coily']] },
+  { h: 'Styles', links: [['Braids','braids'],['Updos','updos'],['Ponytails','ponytails'],['Half-up','half-up'],['Wedding Hairstyles','wedding-hairstyles']] },
+  { h: 'Colour', links: [['Blonde','blonde'],['Brunette','brunette'],['Copper / Red','copper'],['Balayage','balayage'],['Highlights','highlights']] },
+  { h: 'Care', links: [['Hair Care','hair-care'],['Styling Guides','styling-guides'],['Maintenance','maintenance']] },
+];
+const groups = kind === 'nails' ? nailsGroups : hairGroups;
+const featured = kind === 'nails'
+  ? { img: 'images/nails-almond-french.jpg', alt: 'Almond French tip nails', title: 'Almond French Tips: 12 designs that feel modern', href: '/articles/almond-french-tips/' }
+  : { img: 'images/hair-bob.jpg', alt: 'Modern bob haircut', title: 'The Modern Bob: 8 ways to wear it in 2026', href: '/articles/modern-bob-haircut/' };
+---
+<div class="mega" role="menu">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;grid-column:span 3">
+    {groups.map(g => (<div><h4>{g.h}</h4><ul>{g.links.map(([label, tag]) => (<li><a href={withBase(`/topics/${tag}/`)}>{label}</a></li>))}</ul></div>))}
+  </div>
+  <div class="mega-feature"><a href={withBase(featured.href)}><img src={img(featured.img)} alt={featured.alt} loading="lazy" /><p>{featured.title}</p><span style="font-size:.85rem;font-weight:700">Read the story &rarr;</span></a></div>
+</div>

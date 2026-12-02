@@ -1,0 +1,13 @@
+---
+import MegaMenu from './MegaMenu.astro';
+import { withBase } from '../lib/urls';
+---
+<nav class="main-nav" aria-label="Primary"><ul>
+  <li><a href={withBase('/')}>Home</a></li>
+  <li class="nav-item"><button class="nav-link" aria-haspopup="true" aria-expanded="false">Nails</button><MegaMenu kind="nails" /></li>
+  <li class="nav-item"><button class="nav-link" aria-haspopup="true" aria-expanded="false">Hair</button><MegaMenu kind="hair" /></li>
+  <li><a href={withBase('/trends/')}>Trends</a></li>
+  <li><a href={withBase('/tutorials/')}>Tutorials</a></li>
+  <li><a href={withBase('/journal/')}>Journal</a></li>
+  <li><a href={withBase('/about/')}>About</a></li>
+</ul></nav>

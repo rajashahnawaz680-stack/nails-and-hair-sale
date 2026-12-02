@@ -1,0 +1,5 @@
+---
+import { img } from '../lib/urls';
+const { items } = Astro.props as { items: {image:string; alt:string; caption:string}[] };
+---
+{items && items.length>0 && (<div class="gallery">{items.map(i=>(<figure><img src={img(i.image)} alt={i.alt} loading="lazy" /><figcaption>{i.caption}</figcaption></figure>))}</div>)}

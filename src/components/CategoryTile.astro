@@ -1,0 +1,6 @@
+---
+import { img } from '../lib/urls';
+interface Props { title: string; href: string; image: string; alt: string; note?: string }
+const { title, href, image, alt, note } = Astro.props;
+---
+<a class="tile" href={href}><img src={img(image)} alt={alt} loading="lazy" /><span>{title}{note ? <small style="display:block;font-family:var(--sans);font-size:.8rem;opacity:.9">{note}</small> : ''}</span></a>

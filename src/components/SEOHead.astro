@@ -1,0 +1,22 @@
+---
+import { SITE } from '../data/site';
+interface Props { title: string; description: string; canonical?: string; ogImage?: string; type?: string; jsonLd?: unknown; }
+const { title, description, canonical, ogImage, type='website', jsonLd } = Astro.props;
+const base = import.meta.env.BASE_URL || '/';
+const site = (import.meta.env.SITE || 'https://nails-and-hair-sale.vercel.app').replace(/\/$/,'');
+const canon = canonical || site + (base==='/'?'':base.replace(/\/$/,'')) + Astro.url.pathname;
+const og = ogImage ? (ogImage.startsWith('http') ? ogImage : site + (base==='/'?'':base.replace(/\/$/,'')) + '/' + ogImage.replace(/^\//,'')) : undefined;
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canon} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canon} />
+<meta property="og:site_name" content={SITE.name} />
+{og && <meta property="og:image" content={og} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

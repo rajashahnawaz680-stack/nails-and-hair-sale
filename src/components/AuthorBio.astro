@@ -1,0 +1,7 @@
+---
+import { AUTHORS } from '../data/site';
+import { img } from '../lib/urls';
+const { authorId } = Astro.props as { authorId: string };
+const a = AUTHORS[authorId] || Object.values(AUTHORS).find(x=>x.name===authorId) || { name: authorId, role: 'Contributor', bio: '' };
+---
+<div class="author-box"><img src={img('images/portrait-editor.jpg')} alt={`Portrait of ${a.name}`} loading="lazy" /><div><h3 style="margin-bottom:2px">{a.name}</h3><p class="meta">{a.role} — The Beauty Edit</p><p>{a.bio}</p></div></div>
