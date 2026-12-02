@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialHero from '../components/EditorialHero.astro';
+import TopicChips from '../components/TopicChips.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import CompactArticleCard from '../components/CompactArticleCard.astro';
+import CategoryTile from '../components/CategoryTile.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import { getCollection } from 'astro:content';
+import { img, withBase } from '../lib/urls';
+const all = (await getCollection('articles', ({data}) => data.status==='published')).sort((a,b)=> +new Date(b.data.pubDate) - +new Date(a.data.pubDate));
+const nails = all.filter(p=>p.data.category==='nails');
+const hair = all.filter(p=>p.data.category==='hair');
+const bySlug = (s:string)=> all.find(p=>p.slug===s)!;
+const editorsLarge = bySlug('almond-french-tips');
+const editorsSmall = [bySlug('chrome-nails-guide'), bySlug('modern-bob-haircut')];
+const jsonLd = {"@context":"https://schema.org","@type":"Organization","name":"The Beauty Edit","url":"https://nails-and-hair-sale.vercel.app/","description":"A premium editorial publication for nail inspiration and hair inspiration."};
+---
+<BaseLayout title="The Beauty Edit — Beauty ideas worth keeping" description="A premium editorial publication for nail inspiration and hair inspiration, with practical tutorials and beauty guides." jsonLd={jsonLd} ogImage="images/hero-nails-french.jpg">
+<div class="container">
+  <EditorialHero title="Beauty ideas worth keeping." lede="The Beauty Edit is a premium editorial publication for nails and hair — thoughtful inspiration, honest guides and tutorials you can actually follow." />
+  <TopicChips topics={[
+    {label:'Almond Nails', href: withBase('/topics/almond/')},
+    {label:'French Tips', href: withBase('/topics/french-tips/')},
+    {label:'Short Hairstyles', href: withBase('/topics/short/')},
+    {label:'Layered Haircuts', href: withBase('/topics/layered/')},
+    {label:'Chrome Nails', href: withBase('/topics/chrome/')},
+    {label:'Balayage', href: withBase('/topics/balayage/')},
+    {label:'Wedding', href: withBase('/topics/wedding/')},
+    {label:'Nail Care', href: withBase('/topics/nail-care/')},
+  ]} />
+
+  <section class="section" aria-label="Editor's Selection">
+    <div class="section-head"><h2>Editor&rsquo;s Selection</h2><a href={withBase('/journal/')}>All stories &rarr;</a></div>
+    <div class="editors">
+      <ArticleCard post={editorsLarge} featured={true} />
+      <div style="display:grid;gap:24px;align-content:start">{editorsSmall.map(p=>(<CompactArticleCard post={p} />))}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="The Nail Edit">
+    <div class="section-head"><h2>The Nail Edit</h2><a href={withBase('/nails/')}>All nails &rarr;</a></div>
+    <p style="max-width:68ch">Nail inspiration that starts with the shape and finish, not the trend of the week. French tips, chrome, cat-eye, short neutrals and wedding designs — each with what to ask your nail artist.</p>
+    <div class="grid2" style="margin:18px 0">
+      <img src={img('images/nails-floral-spring.jpg')} alt="Floral spring nail design" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%" />
+      <img src={img('images/nails-red.jpg')} alt="Red manicured nails" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%" />
+    </div>
+    <div class="grid3">{nails.slice(0,3).map(p=>(<ArticleCard post={p} />))}</div>
+  </section>
+
+  <section class="section" aria-label="Nail inspiration collection">
+    <div class="section-head"><h2>Nail inspiration collection</h2></div>
+    <div class="tile-grid six">
+      <CategoryTile title="French Tips" href={withBase('/topics/french-tips/')} image="images/nails-almond-french.jpg" alt="French tip nails" />
+      <CategoryTile title="Almond" href={withBase('/topics/almond/')} image="images/nails-almond-french.jpg" alt="Almond-shaped nails" />
+      <CategoryTile title="Short" href={withBase('/topics/short/')} image="images/nails-short-neutral.jpg" alt="Short neutral nails" />
+      <CategoryTile title="Chrome" href={withBase('/topics/chrome/')} image="images/nails-chrome.jpg" alt="Chrome nails" />
+      <CategoryTile title="Seasonal" href={withBase('/topics/autumn/')} image="images/nails-cat-eye.jpg" alt="Seasonal cat-eye nails" />
+      <CategoryTile title="Nail Care" href={withBase('/topics/nail-care/')} image="images/nails-care.jpg" alt="Nail care" />
+    </div>
+  </section>
+
+  <section class="section" aria-label="The Hair Edit">
+    <div class="section-head"><h2>The Hair Edit</h2><a href={withBase('/hair/')}>All hair &rarr;</a></div>
+    <div class="editors">
+      <ArticleCard post={bySlug('balayage-guide')} featured={true} />
+      <div><p style="font-family:var(--serif);font-size:1.4rem;line-height:1.35">Haircuts, colour and styling — explained by length and texture, so you can ask for the right cut in the chair.</p><p>From the modern bob to the butterfly cut, curly shapes to balayage, every guide includes styling, maintenance and what to discuss with your stylist.</p><p><a class="btn ghost" href={withBase('/hair/')}>Browse hair</a></p></div>
+    </div>
+    <div class="grid3" style="margin-top:24px">{hair.slice(0,3).map(p=>(<ArticleCard post={p} />))}</div>
+  </section>
+
+  <section class="section" aria-label="Browse hairstyles">
+    <div class="section-head"><h2>Browse hairstyles by length &amp; texture</h2></div>
+    <div class="tile-grid six">
+      <CategoryTile title="Short" href={withBase('/topics/short/')} image="images/hair-pixie.jpg" alt="Short pixie haircut" />
+      <CategoryTile title="Medium" href={withBase('/topics/medium/')} image="images/hair-bob.jpg" alt="Medium bob haircut" />
+      <CategoryTile title="Long" href={withBase('/topics/long/')} image="images/hair-long.jpg" alt="Long hair" />
+      <CategoryTile title="Straight" href={withBase('/topics/straight/')} image="images/hair-layered.jpg" alt="Straight layered hair" />
+      <CategoryTile title="Wavy" href={withBase('/topics/wavy/')} image="images/hair-wavy.jpg" alt="Wavy hair" />
+      <CategoryTile title="Curly" href={withBase('/topics/curly/')} image="images/hair-curly.jpg" alt="Curly hair" />
+    </div>
+  </section>
+
+  <section class="section" aria-label="Trending Now">
+    <div class="section-head"><h2>Trending Now</h2><a href={withBase('/trends/')}>All trends &rarr;</a></div>
+    <div class="grid3">
+      <article class="card"><div class="card-body"><span class="eyebrow">Trend</span><h3><a href={withBase('/articles/chrome-nails-guide/')}>Chrome is still the finish to watch</a></h3><p>Silver, pearl and coloured chrome — why the mirror finish works on short nails too.</p></div></article>
+      <article class="card"><div class="card-body"><span class="eyebrow">Trend</span><h3><a href={withBase('/articles/butterfly-cut-guide/')}>The butterfly cut, explained</a></h3><p>Short layers on top, long length underneath. Who it suits, and how it grows out.</p></div></article>
+      <article class="card"><div class="card-body"><span class="eyebrow">Trend</span><h3><a href={withBase('/articles/cat-eye-nails/')}>Cat-eye nails, without the mystery</a></h3><p>A magnet, a special polish, and a line of light that moves when you do.</p></div></article>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Tutorials">
+    <div class="section-head"><h2>Tutorials</h2><a href={withBase('/tutorials/')}>All tutorials &rarr;</a></div>
+    <div class="grid3">
+      <ArticleCard post={bySlug('nail-care-basics')} />
+      <ArticleCard post={bySlug('braids-guide')} />
+      <ArticleCard post={bySlug('hair-care-routine')} />
+    </div>
+    <p class="meta" style="margin-top:12px">Durations are reading times. Difficulty: Nail Care Basics — Beginner · Braids — Beginner to Intermediate · Hair-Care Routine — Beginner.</p>
+  </section>
+
+  <section class="section" aria-label="The Beauty Journal">
+    <div class="section-head"><h2>The Beauty Journal</h2><a href={withBase('/journal/')}>All journal stories &rarr;</a></div>
+    <div class="grid3">{all.slice(0,6).map(p=>(<ArticleCard post={p} />))}</div>
+  </section>
+
+  <section class="section" aria-label="Inspiration to Save">
+    <div class="section-head"><h2>Inspiration to Save</h2><a href={withBase('/saved/')}>Your saved stories &rarr;</a></div>
+    <p>Save the looks you love to Pinterest — use the Save button on any image or story.</p>
+    <div class="tile-grid six">
+      <figure style="margin:0"><img src={img('images/nails-almond-french.jpg')} alt="Almond French tips to save" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;width:100%" /><figcaption><a href={withBase('/articles/almond-french-tips/')}>Almond French Tips</a> · <a data-pin-do="buttonPin" data-pin-save="true" href="https://www.pinterest.com/pin/create/button/">Save</a></figcaption></figure>
+      <figure style="margin:0"><img src={img('images/hair-bob.jpg')} alt="Modern bob to save" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;width:100%" /><figcaption><a href={withBase('/articles/modern-bob-haircut/')}>The Modern Bob</a> · <a data-pin-do="buttonPin" data-pin-save="true" href="https://www.pinterest.com/pin/create/button/">Save</a></figcaption></figure>
+      <figure style="margin:0"><img src={img('images/nails-chrome.jpg')} alt="Chrome nails to save" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;width:100%" /><figcaption><a href={withBase('/articles/chrome-nails-guide/')}>Chrome Nails</a> · <a data-pin-do="buttonPin" data-pin-save="true" href="https://www.pinterest.com/pin/create/button/">Save</a></figcaption></figure>
+    </div>
+    <p class="meta" style="margin-top:10px">Pinterest images are 2:3 vertical creatives prepared for future Pinterest posts. The Pinterest script is loaded once, in the page head.</p>
+  </section>
+</div>
+<NewsletterSignup />
+</BaseLayout>
