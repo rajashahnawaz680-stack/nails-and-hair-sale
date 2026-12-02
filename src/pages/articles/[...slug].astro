@@ -18,7 +18,7 @@ const { Content, headings } = await post.render();
 const all = (await getCollection('articles', ({data}) => data.status==='published' && data.slug!==post.slug));
 const related = all.filter(p=>p.data.category===post.data.category || p.data.tags.some((t:string)=>post.data.tags.includes(t))).slice(0,3);
 const gallery = post.data.category==='nails'
-  ? [{image:'images/nails-almond-french.jpg',alt:'Almond French tip nails',caption:'Almond French tips — sheer base, soft white tip.'},{image:'images/nails-chrome.jpg',alt:'Chrome nails',caption:'Chrome — a mirror finish over a smooth gel base.'},{image:'images/nails-short-neutral.jpg',alt:'Short neutral nails',caption:'Short neutrals — the lowest-maintenance polished look.'}]
+  ? [{image:'images/nails-almond-french.jpg',alt:'Almond French tip nails',caption:'Almond French tips — sheer base, soft white tip.'},{image:'images/nails-chrome.jpg',alt:'Chrome nails',caption:'Chrome — a soft pearl sheen over a smooth gel base.'},{image:'images/nails-short-neutral.jpg',alt:'Short neutral nails',caption:'Short neutrals — the lowest-maintenance polished look.'}]
   : [{image:'images/hair-bob.jpg',alt:'Modern bob haircut',caption:'The modern bob — blunt, textured or French.'},{image:'images/hair-layered.jpg',alt:'Layered haircut',caption:'Layered cuts — movement by length and texture.'},{image:'images/hair-balayage.jpg',alt:'Balayage hair colour',caption:'Balayage — hand-painted colour with soft grow-out.'}];
 const jsonLd = {"@context":"https://schema.org","@type":"BlogPosting","headline":post.data.title,"description":post.data.description,"author":{"@type":"Person","name":post.data.author},"datePublished":post.data.pubDate,"dateModified":post.data.updatedDate||post.data.pubDate};
 ---
