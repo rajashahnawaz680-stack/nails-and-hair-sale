@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { getCollection } from 'astro:content';
+import { ALL_TOPICS } from '../../data/topics';
+export async function getStaticPaths(){
+  const all = await getCollection('articles', ({data}) => data.status==='published');
+  const tags = [...new Set([...all.flatMap(p=>p.data.tags), ...ALL_TOPICS])];
+  return tags.map(tag=>({ params:{tag}, props:{tag} }));
+}
+const { tag } = Astro.props;
+const all = (await getCollection('articles', ({data}) => data.status==='published')).filter(p=>p.data.tags.includes(tag)).sort((a,b)=> +new Date(b.data.pubDate) - +new Date(a.data.pubDate));
+const label = tag.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+---
+<BaseLayout title={`${label} — The Beauty Edit`} description={`Stories about ${label} — nail and hair inspiration, guides and tutorials from The Beauty Edit.`}>
+<div class="container"><Breadcrumbs items={[{label:'Topics'},{label}]} /><h1>{label}</h1>
+<p style="color:var(--muted)">Stories tagged {label}. {all.length} {all.length===1?'story':'stories'}.</p>
+{all.length ? <div class="grid3">{all.map(p=>(<ArticleCard post={p} />))}</div> : <p>No stories yet for this topic. Browse <a href="/nails/">Nails</a> or <a href="/hair/">Hair</a> instead.</p>}
+</div><NewsletterSignup />
+</BaseLayout>
