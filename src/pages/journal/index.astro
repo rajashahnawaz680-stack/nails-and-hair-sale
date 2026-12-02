@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { getCollection } from 'astro:content';
+const all = (await getCollection('articles', ({data}) => data.status==='published')).sort((a,b)=> +new Date(b.data.pubDate) - +new Date(a.data.pubDate));
+---
+<BaseLayout title="Journal — The Beauty Edit" description="The Beauty Journal — editorial stories on nails, hair, trends and care.">
+<div class="container"><Breadcrumbs items={[{label:'Journal'}]} /><h1>The Beauty Journal</h1>
+<p style="max-width:68ch;color:var(--muted)">Editorial stories, guides and ideas — all of our latest work in one place.</p>
+<div class="grid3">{all.map(p=>(<ArticleCard post={p} />))}</div>
+</div><NewsletterSignup />
+</BaseLayout>
